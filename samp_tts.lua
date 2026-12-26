@@ -40,7 +40,7 @@ local function speak(text)
     text = escapePowerShell(text)
 
     local cmd = string.format([[
-        powershell -NoProfile -WindowStyle Hidden -Command "Add-Type -AssemblyName System.Speech; $speak = New-Object System.Speech.Synthesis.SpeechSynthesizer; try{$speak.SelectVoice('Microsoft David Desktop')}catch{}; $speak.Rate = 6.5; $speak.Volume = 100; $speak.Speak('%s'); $speak.Dispose()"
+        powershell -NoProfile -WindowStyle Hidden -Command "Add-Type -AssemblyName System.Speech; $speak = New-Object System.Speech.Synthesis.SpeechSynthesizer; try{$speak.SelectVoice('Microsoft David Desktop')}catch{}; $speak.Rate = 6; $speak.Volume = 100; $speak.Speak('%s'); $speak.Dispose()"
     ]], text) -- Adjust the Rate and Volume values as needed, you can also change the voice by modifying the SelectVoice parameter. (Microsoft David Desktop, Microsoft Zira Desktop, etc.)
 
     os.execute(cmd) -- Will make it run in the background, but it will still block the script until it finishes speaking. 
